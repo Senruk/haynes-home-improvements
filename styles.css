@@ -1721,3 +1721,29 @@ body:has(.hero) .site-header:not(.is-solid):not(.is-open) { -webkit-backdrop-fil
 .panel-section, .reviews { scroll-margin-top: 80px; }
 html { background: #F7F3E8; }
 body, body:has(.site-footer) { background-repeat: no-repeat; min-height: 100vh; }
+
+/* Text-only service cards (no photos) */
+.svc.svc-text, .svc.svc-text:hover {
+  display: flex; flex-direction: column; gap: 14px; padding: 30px 28px 26px; border-radius: 18px; text-decoration: none; overflow: visible;
+  background: rgb(255 252 244 / .62); color: #25302A;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 0 0 1px rgb(200 208 200 / .7), 0 24px 44px -32px rgb(37 48 42 / .4);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.svc.svc-text:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .7), 0 0 0 1px #B5894C, 0 30px 50px -30px rgb(37 48 42 / .45); }
+.svc.svc-text::after { display: none; }
+.svc-ic { width: 54px; height: 54px; border-radius: 14px; display: grid; place-items: center; background: #6B7C72; color: #EDE2C6; }
+.svc.svc-text .svc-body { position: static; padding: 0; background: none; border: 0; box-shadow: none; display: grid; gap: 8px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.svc.svc-text .svc-body h3 { color: #2C3E35; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.45rem); }
+.svc.svc-text .svc-body p { display: block; max-height: none; opacity: 1; color: #4A5750; font-size: 1rem; line-height: 1.55; }
+.svc-cta { margin-top: auto; padding-top: 6px; display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .98rem; color: #2C3E35; }
+.svc.svc-text:hover .svc-cta svg { transform: translateX(3px); }
+.svc-cta svg { transition: transform .3s var(--ease); }
+@media (min-width: 761px) { .svc.svc-text { -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); } }
+@media (max-width: 760px) {
+  .svc-grid { grid-template-columns: 1fr; gap: 12px; }
+  .svc.svc-text, .svc.svc-text:hover { display: grid; grid-template-columns: 48px 1fr; column-gap: 16px; row-gap: 6px; padding: 20px 18px; }
+  .svc-ic { width: 48px; height: 48px; grid-row: span 3; }
+  .svc.svc-text .svc-body p { display: block; font-size: .95rem; -webkit-line-clamp: unset; }
+  .svc-cta { grid-column: 2; padding-top: 2px; font-size: .92rem; }
+}
+.hero-panel { background: #2C3E35; }
